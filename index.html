@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Rubik's Cube Solver</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/rubiks-cube-solver@2.0.4/dist/bundle.js"></script>
+</head>
+<body>
+
+    <!-- Color Palette -->
+    <div id="palette-container">
+        <div class="color-btn red active"   data-color="red"></div>
+        <div class="color-btn blue"         data-color="blue"></div>
+        <div class="color-btn yellow"       data-color="yellow"></div>
+        <div class="color-btn green"        data-color="green"></div>
+        <div class="color-btn white"        data-color="white"></div>
+        <div class="color-btn orange"       data-color="orange"></div>
+    </div>
+
+    <!-- 3D Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- Drag pad for orbit controls -->
+    <div id="drag-pad"><span>👆 Drag here to rotate view</span></div>
+
+    <!-- Move label overlay -->
+    <div id="move-label"></div>
+
+    <!-- Arrow rotation panel -->
+    <div id="rotation-panel">
+        <button class="rot-btn" data-dir="left">◀</button>
+        <button class="rot-btn" data-dir="up">▲</button>
+        <button class="rot-btn" data-dir="down">▼</button>
+        <button class="rot-btn" data-dir="right">▶</button>
+        <button id="reset-camera-btn" class="btn">Reset View</button>
+    </div>
+
+    <!-- Main action buttons -->
+    <div id="controls-container">
+        <button id="reset-btn"  class="btn">Reset</button>
+        <button id="solve-btn"  class="btn primary">Solve!</button>
+    </div>
+
+    <!-- Step-through playback -->
+    <div id="solution-playback-container" style="display:none;">
+        <button id="prev-step-btn" class="btn">← Back</button>
+        <div id="step-counter-display">Step 0 / 0</div>
+        <button id="next-step-btn" class="btn primary">Next →</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

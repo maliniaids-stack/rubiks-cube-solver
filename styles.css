@@ -1,0 +1,178 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #D0D0D0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+/* ── Color Palette ── */
+#palette-container {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    background: rgba(255,255,255,0.92);
+    padding: 10px 18px;
+    border-radius: 50px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    z-index: 10;
+}
+
+.color-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.12s, border-color 0.12s;
+}
+.color-btn:hover  { transform: scale(1.1); }
+.color-btn.active { border-color: #111; box-shadow: 0 0 0 2px rgba(0,0,0,0.18); }
+
+.red    { background-color: #C62828; }
+.blue   { background-color: #1565C0; }
+.yellow { background-color: #FBC02D; }
+.green  { background-color: #2E7D32; }
+.white  { background-color: #FFFFFF; border: 2px solid #ccc; }
+.orange { background-color: #EF6C00; }
+
+/* ── 3D Canvas ── */
+#canvas-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+    z-index: 1;
+}
+
+/* ── Drag Pad ── */
+#drag-pad {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 180px;
+    height: 44px;
+    background: rgba(255,255,255,0.85);
+    border: 2px dashed #2F70E7;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2F70E7;
+    cursor: grab;
+    z-index: 10;
+    user-select: none;
+}
+#drag-pad:active { cursor: grabbing; background: rgba(47,112,231,0.12); }
+
+/* ── Move label overlay ── */
+#move-label {
+    position: absolute;
+    top: 74px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.68);
+    color: #fff;
+    font-size: 13px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    z-index: 15;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* ── Shared button styles ── */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #1E88E5;
+    color: white;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.14);
+    transition: background 0.15s, transform 0.1s;
+}
+.btn:hover    { opacity: 0.9; }
+.btn:active   { transform: scale(0.97); }
+.btn.primary  { background-color: #2E7D32; }
+
+/* ── Arrow rotation panel ── */
+#rotation-panel {
+    position: absolute;
+    bottom: 88px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    z-index: 10;
+}
+
+.rot-btn {
+    background-color: #2F70E7;
+    color: white;
+    border: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 3px 8px rgba(47,112,231,0.3);
+    transition: background 0.15s, transform 0.1s;
+}
+.rot-btn:hover  { background-color: #1A56C5; transform: translateY(-1px); }
+.rot-btn:active { transform: translateY(1px); }
+
+/* ── Main controls ── */
+#controls-container {
+    position: absolute;
+    bottom: 28px;
+    left: 5%;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+/* ── Playback panel ── */
+#solution-playback-container {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: rgba(255,255,255,0.96);
+    padding: 10px 22px;
+    border-radius: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+    z-index: 20;
+}
+
+#step-counter-display {
+    font-weight: 600;
+    font-size: 14px;
+    color: #222;
+    min-width: 200px;
+    text-align: center;
+}
